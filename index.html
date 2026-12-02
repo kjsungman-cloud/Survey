@@ -3,22 +3,143 @@
 <style>:root{--p:#155eef;--ok:#067647;--bad:#b42318;--bg:#f4f7fb;--line:#d0d5dd}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#182230;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;line-height:1.55}main{max-width:720px;margin:auto;padding:14px}.card{background:#fff;border:1px solid #e4e7ec;border-radius:20px;padding:22px;box-shadow:0 10px 30px #10182812}h1{font-size:1.55rem;margin:0 0 8px}h2{font-size:1.06rem;margin:24px 0 9px}.note{font-size:.91rem;color:#475467}.choices{display:grid;gap:8px}.choice{display:flex;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px}.choice:has(input:checked){border-color:var(--p);background:#eff4ff}.choice input{margin-top:5px;transform:scale(1.15)}input[type=number]{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;font-size:16px}.conditional{border-left:4px solid #84adff;padding-left:13px}.hide{display:none!important}.actions{display:grid;gap:10px;margin-top:24px}button{width:100%;min-height:50px;border:0;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer}button.primary{background:var(--p);color:white}button.secondary{background:#e8efff;color:#1849a9}button:disabled{opacity:.55;cursor:not-allowed}.status{display:none;margin:14px 0;padding:12px;border-radius:10px;font-weight:700}.status.ok{display:block;color:var(--ok);background:#ecfdf3}.status.bad{display:block;color:var(--bad);background:#fef3f2}.result{margin-top:24px;border-top:1px solid #e4e7ec;padding-top:18px}.total{font-size:1.45rem;font-weight:900;color:var(--p)}.group{padding:10px 0}.row{margin:12px 0}.head{display:flex;justify-content:space-between;gap:10px;font-size:.92rem}.bar{height:12px;background:#eaecf0;border-radius:20px;overflow:hidden}.fill{height:100%;background:var(--p);border-radius:20px}.required{color:var(--bad)}@media(max-width:420px){main{padding:7px}.card{padding:17px;border-radius:14px}}</style></head>
 <body><main><div class="card"><h1>AI 앱 사용 실태 설문</h1><p class="note">익명 설문입니다. 같은 브라우저에서는 한 번만 참여할 수 있습니다. 제출 후 개인 응답 대신 전체 누적 통계만 확인할 수 있습니다.</p>
 <form id="survey" novalidate>
-<h2>1. 하루 평균 AI 앱 사용 시간 <span class="required">*</span></h2><div class="choices"><label class="choice"><input type="radio" name="time" value="30분 미만">30분 미만</label><label class="choice"><input type="radio" name="time" value="30분~1시간" checked>30분~1시간</label><label class="choice"><input type="radio" name="time" value="1~2시간">1~2시간</label><label class="choice"><input type="radio" name="time" value="2시간 이상">2시간 이상</label></div>
-<h2>2. 현재 사용하는 AI 앱 수 <span class="required">*</span></h2><input id="appCount" type="number" min="0" max="50" inputmode="numeric" value="3" placeholder="예: 3">
-<h2>3. 사용하는 AI 앱/서비스 <span class="required">*</span></h2><div class="choices"><label class="choice"><input type="checkbox" name="apps" value="ChatGPT" checked>ChatGPT</label><label class="choice"><input type="checkbox" name="apps" value="Microsoft Copilot" checked>Microsoft Copilot</label><label class="choice"><input type="checkbox" name="apps" value="Gemini" checked>Gemini</label><label class="choice"><input type="checkbox" name="apps" value="Claude">Claude</label><label class="choice"><input type="checkbox" name="apps" value="Perplexity">Perplexity</label><label class="choice"><input type="checkbox" name="apps" value="기타">기타</label></div>
-<h2>4. 이용 단계 <span class="required">*</span></h2><div class="choices"><label class="choice"><input type="radio" name="paid" value="무료만 이용">무료만 이용</label><label class="choice"><input type="radio" name="paid" value="무료+유료 이용" checked>무료+유료 이용</label><label class="choice"><input type="radio" name="paid" value="유료만 이용">유료만 이용</label></div>
-<div id="paidBlock" class="conditional hide"><h2>5. 유료 요금 단계 <span class="required">*</span></h2><div class="choices"><label class="choice"><input type="radio" name="tier" value="개인 기본 유료">개인 기본 유료</label><label class="choice"><input type="radio" name="tier" value="개인 고급 유료">개인 고급 유료</label><label class="choice"><input type="radio" name="tier" value="기업/팀 요금제">기업/팀 요금제</label><label class="choice"><input type="radio" name="tier" value="잘 모르겠다" checked>잘 모르겠다</label></div><h2>6. 토큰/사용량 한도 초과 경험 <span class="required">*</span></h2><div class="choices"><label class="choice"><input type="radio" name="limit" value="없음">없음</label><label class="choice"><input type="radio" name="limit" value="드물게">드물게</label><label class="choice"><input type="radio" name="limit" value="가끔">가끔</label><label class="choice"><input type="radio" name="limit" value="자주" checked>자주</label></div><h2>7. 요금이 20% 인상되면 유지 의향 <span class="required">*</span></h2><div class="choices"><label class="choice"><input type="radio" name="keep" value="유지">유지</label><label class="choice"><input type="radio" name="keep" value="해지/무료 전환">해지/무료 전환</label><label class="choice"><input type="radio" name="keep" value="잘 모르겠다" checked>잘 모르겠다</label></div></div>
-<h2>8. 주 사용 목적 <span class="required">*</span></h2><div class="choices"><label class="choice"><input type="radio" name="purpose" value="업무 중심">업무 중심</label><label class="choice"><input type="radio" name="purpose" value="업무·비업무 비슷" checked>업무·비업무 비슷</label><label class="choice"><input type="radio" name="purpose" value="비업무 중심">비업무 중심</label></div>
-<h2>9. 향후 AI 시장 경쟁구조 전망 <span class="required">*</span></h2><div class="choices"><label class="choice"><input type="radio" name="market" value="1개 기업 중심" checked>1개 기업 중심</label><label class="choice"><input type="radio" name="market" value="2개 기업 중심">2개 기업 중심</label><label class="choice"><input type="radio" name="market" value="다수 기업 경쟁">다수 기업 경쟁</label><label class="choice"><input type="radio" name="market" value="잘 모르겠다">잘 모르겠다</label></div>
-<div class="actions"><button id="submitBtn" class="primary" type="submit">설문 제출</button><button id="resultBtn" class="secondary" type="button">누적 결과 검색</button></div><div id="status" class="status" role="status" aria-live="polite"></div></form>
+<h2>1. 하루 평균 AI 앱 사용 시간 <span class="required">*</span></h2><div class="choices"><label class="choice"><input type="radio" name="time" value="30분 미만">30분 미만</label><label class="choice"><input type="radio" name="time" value="30분~1시간">30분~1시간</label><label class="choice"><input type="radio" name="time" value="1~2시간">1~2시간</label><label class="choice"><input type="radio" name="time" value="2시간 이상">2시간 이상</label></div>
+<h2>2. 현재 사용하는 AI 앱 수 <span class="required">*</span></h2><input id="appCount" type="number" min="0" max="50" inputmode="numeric" placeholder="예: 3">
+<h2>3. 사용하는 AI 앱/서비스 <span class="required">*</span></h2><div class="choices"><label class="choice"><input type="checkbox" name="apps" value="ChatGPT">ChatGPT</label><label class="choice"><input type="checkbox" name="apps" value="Microsoft Copilot">Microsoft Copilot</label><label class="choice"><input type="checkbox" name="apps" value="Gemini">Gemini</label><label class="choice"><input type="checkbox" name="apps" value="Claude">Claude</label><label class="choice"><input type="checkbox" name="apps" value="Perplexity">Perplexity</label><label class="choice"><input type="checkbox" name="apps" value="기타">기타</label></div>
+<h2>4. 이용 단계 <span class="required">*</span></h2><div class="choices"><label class="choice"><input type="radio" name="paid" value="무료만 이용">무료만 이용</label><label class="choice"><input type="radio" name="paid" value="무료+유료 이용">무료+유료 이용</label><label class="choice"><input type="radio" name="paid" value="유료만 이용">유료만 이용</label></div>
+<div id="paidBlock" class="conditional hide"><h2>5. 유료 요금 단계 <span class="required">*</span></h2><div class="choices"><label class="choice"><input type="radio" name="tier" value="개인 기본 유료">개인 기본 유료</label><label class="choice"><input type="radio" name="tier" value="개인 고급 유료">개인 고급 유료</label><label class="choice"><input type="radio" name="tier" value="기업/팀 요금제">기업/팀 요금제</label><label class="choice"><input type="radio" name="tier" value="잘 모르겠다">잘 모르겠다</label></div><h2>6. 토큰/사용량 한도 초과 경험 <span class="required">*</span></h2><div class="choices"><label class="choice"><input type="radio" name="limit" value="없음">없음</label><label class="choice"><input type="radio" name="limit" value="드물게">드물게</label><label class="choice"><input type="radio" name="limit" value="가끔">가끔</label><label class="choice"><input type="radio" name="limit" value="자주">자주</label></div><h2>7. 요금이 20% 인상되면 유지 의향 <span class="required">*</span></h2><div class="choices"><label class="choice"><input type="radio" name="keep" value="유지">유지</label><label class="choice"><input type="radio" name="keep" value="해지/무료 전환">해지/무료 전환</label><label class="choice"><input type="radio" name="keep" value="잘 모르겠다">잘 모르겠다</label></div></div>
+<h2>8. 주 사용 목적 <span class="required">*</span></h2><div class="choices"><label class="choice"><input type="radio" name="purpose" value="업무 중심">업무 중심</label><label class="choice"><input type="radio" name="purpose" value="업무·비업무 비슷">업무·비업무 비슷</label><label class="choice"><input type="radio" name="purpose" value="비업무 중심">비업무 중심</label></div>
+<h2>9. 향후 AI 시장 경쟁구조 전망 <span class="required">*</span></h2><div class="choices"><label class="choice"><input type="radio" name="market" value="1개 기업 중심">1개 기업 중심</label><label class="choice"><input type="radio" name="market" value="2개 기업 중심">2개 기업 중심</label><label class="choice"><input type="radio" name="market" value="다수 기업 경쟁">다수 기업 경쟁</label><label class="choice"><input type="radio" name="market" value="잘 모르겠다">잘 모르겠다</label></div>
+<div class="actions"><button id="submitBtn" class="primary" type="submit">저장</button><button id="resultBtn" class="secondary" type="button">누적 결과 새로고침</button></div></form><div id="status" class="status" role="status" aria-live="polite"></div>
 <section id="resultPanel" class="result hide"><h2>누적 설문 결과</h2><div id="total" class="total"></div><p id="updated" class="note"></p><div id="charts"></div></section></div></main>
-<script>(function(){'use strict';
-/* 아래 주소만 실제 Google Apps Script /exec 주소로 교체 */
-var API_URL='PASTE_GOOGLE_APPS_SCRIPT_EXEC_URL_HERE';
-var f=document.getElementById('survey'),paidBlock=document.getElementById('paidBlock'),status=document.getElementById('status'),submitBtn=document.getElementById('submitBtn'),resultPanel=document.getElementById('resultPanel'),charts=document.getElementById('charts');
-function pick(n){var x=f.querySelector('input[name="'+n+'"]:checked');return x?x.value:''}function paid(){return pick('paid').indexOf('유료')>=0}function msg(t,ok){status.textContent=t;status.className='status '+(ok?'ok':'bad')}function configured(){if(API_URL.indexOf('PASTE_')===0){msg('중앙 저장 주소가 아직 설정되지 않았습니다. HTML의 API_URL에 Apps Script /exec 주소를 입력하세요.',false);return false}return true}function id(){var k='aiSurveyDeviceV2',v=localStorage.getItem(k);if(!v){v=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);localStorage.setItem(k,v)}return v}function refresh(){paidBlock.classList.toggle('hide',!paid());if(localStorage.getItem('aiSurveyDoneV2')==='yes'){submitBtn.disabled=true;submitBtn.textContent='이미 참여 완료'}}function valid(){var a=['time','paid','purpose','market'];if(paid())a=a.concat(['tier','limit','keep']);for(var i=0;i<a.length;i++)if(!pick(a[i])){msg('필수 문항에 모두 응답해 주세요.',false);return false}var n=document.getElementById('appCount').value;if(n===''||+n<0||+n>50){msg('사용 앱 수를 0~50 사이로 입력해 주세요.',false);return false}if(!f.querySelector('input[name="apps"]:checked')){msg('사용 AI 앱을 1개 이상 선택해 주세요.',false);return false}return true}function data(){return{deviceId:id(),time:pick('time'),appCount:document.getElementById('appCount').value,apps:Array.from(f.querySelectorAll('input[name="apps"]:checked')).map(function(x){return x.value}).join('|'),paid:pick('paid'),tier:paid()?pick('tier'):'해당없음',limit:paid()?pick('limit'):'해당없음',keep:paid()?pick('keep'):'해당없음',purpose:pick('purpose'),market:pick('market')}}
-function api(params){return new Promise(function(resolve,reject){var cb='cb_'+Date.now()+'_'+Math.random().toString(36).slice(2),s=document.createElement('script'),timer;params.callback=cb;window[cb]=function(r){clearTimeout(timer);delete window[cb];s.remove();resolve(r)};s.onerror=function(){clearTimeout(timer);delete window[cb];s.remove();reject(new Error('network'))};s.src=API_URL+'?'+Object.keys(params).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(params[k])}).join('&');document.body.appendChild(s);timer=setTimeout(function(){if(window[cb]){delete window[cb];s.remove();reject(new Error('timeout'))}},15000)})}
-function group(title,obj,total){var box=document.createElement('div');box.className='group';var h=document.createElement('h2');h.textContent=title;box.appendChild(h);Object.keys(obj||{}).sort(function(a,b){return obj[b]-obj[a]}).forEach(function(k){var n=obj[k],pct=total?Math.round(n*100/total):0,row=document.createElement('div');row.className='row';row.innerHTML='<div class="head"><span></span><strong></strong></div><div class="bar"><div class="fill"></div></div>';row.querySelector('span').textContent=k;row.querySelector('strong').textContent=n+'명 · '+pct+'%';row.querySelector('.fill').style.width=pct+'%';box.appendChild(row)});charts.appendChild(box)}
-function render(r){document.getElementById('total').textContent='총 참여자 '+r.total+'명';document.getElementById('updated').textContent='조회 시각: '+new Date().toLocaleString('ko-KR');charts.innerHTML='';group('하루 평균 AI 앱 사용 시간',r.time,r.total);group('이용 단계',r.paid,r.total);group('주 사용 목적',r.purpose,r.total);group('AI 시장 경쟁구조 전망',r.market,r.total);resultPanel.classList.remove('hide');resultPanel.scrollIntoView({behavior:'smooth'})}
-async function results(){if(!configured())return;msg('누적 결과를 불러오는 중입니다.',true);try{var r=await api({action:'results',nonce:Date.now()});if(!r.ok)throw new Error(r.message||'오류');render(r);msg('최신 누적 결과입니다.',true)}catch(e){msg('결과 조회 실패: Apps Script가 “모든 사용자”로 배포됐는지, /exec 주소가 맞는지 확인하세요.',false)}}
-f.addEventListener('change',refresh);f.addEventListener('submit',async function(e){e.preventDefault();if(localStorage.getItem('aiSurveyDoneV2')==='yes'){msg('이 브라우저에서는 이미 참여했습니다.',false);return}if(!configured()||!valid())return;submitBtn.disabled=true;msg('응답을 저장하는 중입니다.',true);try{var p=data();p.action='submit';p.nonce=Date.now();var r=await api(p);if(!r.ok)throw new Error(r.message||'저장 실패');localStorage.setItem('aiSurveyDoneV2','yes');refresh();msg('설문이 정상 저장되었습니다. 누적 결과를 표시합니다.',true);await results()}catch(e){submitBtn.disabled=false;msg('저장 실패: '+(e.message||'연결 오류')+'. Apps Script 설정을 확인하세요.',false)}});document.getElementById('resultBtn').addEventListener('click',results);refresh();})();</script></body></html>
+<script>
+const API_URL = 'PASTE_GOOGLE_APPS_SCRIPT_EXEC_URL_HERE';
+const form = document.getElementById('survey');
+const submit = document.getElementById('submitBtn');
+const status = document.getElementById('status');
+const paidBlock = document.getElementById('paidBlock');
+const charts = document.getElementById('charts');
+const pick = name => form.querySelector('input[name="' + name + '"]:checked')?.value;
+const paid = () => Boolean(pick('paid') && pick('paid') !== '무료만 이용');
+const doneKey = 'aiSurveyDoneV2';
+const deviceKey = 'aiSurveyDeviceV2';
+
+function message(text, ok) {
+  status.textContent = text;
+  status.className = 'status ' + (ok ? 'ok' : 'bad');
+}
+
+function refreshForm() {
+  paidBlock.classList.toggle('hide', !paid());
+  if (localStorage.getItem(doneKey) === 'yes') {
+    submit.disabled = true;
+    submit.textContent = '이미 참여 완료';
+  }
+}
+
+async function request(body) {
+  if (!API_URL.startsWith('https://script.google.com/')) throw new Error('중앙 저장 주소가 아직 설정되지 않았습니다.');
+  const response = await fetch(API_URL, {
+    ...(body ? {method: 'POST', body: JSON.stringify(body)} : {}),
+    cache: 'no-store',
+    signal: AbortSignal.timeout(25000)
+  });
+  if (!response.ok) throw new Error('서버에 연결하지 못했습니다.');
+  const result = await response.json();
+  if (!result.ok) throw new Error(result.message);
+  return result;
+}
+
+const groups = [
+  ['time', '하루 평균 AI 앱 사용 시간'],
+  ['appCount', '현재 사용하는 AI 앱 수'],
+  ['apps', '사용하는 AI 앱·서비스 (복수 응답)'],
+  ['paid', '이용 단계'],
+  ['tier', '유료 요금 단계', true],
+  ['limit', '토큰·사용량 한도 초과 경험', true],
+  ['keep', '요금이 20% 인상되면 유지 의향', true],
+  ['purpose', '주 사용 목적'],
+  ['market', 'AI 시장 경쟁구조 전망']
+];
+
+function render(summary) {
+  document.getElementById('total').textContent = '총 참여자 ' + summary.total + '명';
+  document.getElementById('updated').textContent = '조회 시각 ' + new Date().toLocaleString('ko-KR');
+  charts.replaceChildren();
+  for (const [key, title, paidOnly] of groups) {
+    const denominator = paidOnly ? summary.paidTotal : summary.total;
+    const box = document.createElement('div');
+    box.className = 'group';
+    const heading = document.createElement('h2');
+    heading.textContent = title + (paidOnly ? ' (유료 이용자 ' + denominator + '명)' : '');
+    box.append(heading);
+    const entries = Object.entries(summary[key]);
+    entries.sort(([a, x], [b, y]) => key === 'appCount' ? parseInt(a, 10) - parseInt(b, 10) : y - x);
+    for (const [label, count] of entries) {
+      const pct = denominator ? Math.round(100 * count / denominator) : 0;
+      const row = document.createElement('div');
+      row.className = 'row';
+      row.innerHTML = '<div class="head"><span></span><strong></strong></div><div class="bar" aria-hidden="true"><div class="fill"></div></div>';
+      row.querySelector('span').textContent = label;
+      row.querySelector('strong').textContent = count + '명 · ' + pct + '%';
+      row.querySelector('.fill').style.width = pct + '%';
+      box.append(row);
+    }
+    charts.append(box);
+  }
+  document.getElementById('resultPanel').classList.remove('hide');
+}
+
+let resultRequest = 0;
+async function results() {
+  const token = ++resultRequest;
+  try {
+    const {summary} = await request();
+    if (token === resultRequest) render(summary);
+  } catch (error) {
+    if (token === resultRequest) document.getElementById('updated').textContent = '누적 결과를 불러오지 못했습니다. 다시 시도해 주세요.';
+    document.getElementById('resultPanel').classList.remove('hide');
+  }
+}
+
+form.addEventListener('change', refreshForm);
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (submit.disabled) return;
+  const appCount = document.getElementById('appCount').value;
+  const apps = Array.from(form.querySelectorAll('input[name="apps"]:checked'), input => input.value);
+  const keys = ['time', 'paid', 'purpose', 'market'].concat(paid() ? ['tier', 'limit', 'keep'] : []);
+  if (keys.some(key => !pick(key)) || !apps.length || appCount === '' ||
+      !Number.isInteger(Number(appCount)) || Number(appCount) < 0 || Number(appCount) > 50) {
+    message('필수 문항을 선택하고 사용 앱 수를 0~50 사이의 정수로 입력해 주세요.', false);
+    return;
+  }
+  submit.disabled = true;
+  message('응답을 저장하는 중입니다.', true);
+  try {
+    let deviceId = localStorage.getItem(deviceKey);
+    if (!deviceId) {
+      deviceId = crypto.randomUUID();
+      localStorage.setItem(deviceKey, deviceId);
+      deviceId = localStorage.getItem(deviceKey);
+    }
+    const answers = Object.fromEntries(keys.map(key => [key, pick(key)]));
+    const saved = await request({...answers, appCount: Number(appCount), apps: apps.join('|'), deviceId});
+    form.reset();
+    paidBlock.classList.add('hide');
+    submit.textContent = '이미 참여 완료';
+    try { localStorage.setItem(doneKey, 'yes'); } catch {}
+    message(saved.duplicate ? '이 브라우저에서 이미 저장된 응답이 있습니다.' : '응답을 저장했습니다.', true);
+    await results();
+  } catch (error) {
+    submit.disabled = false;
+    message('저장 요청을 완료하지 못했습니다. ' + error.message, false);
+  }
+});
+
+const resultButton = document.getElementById('resultBtn');
+resultButton.addEventListener('click', results);
+document.getElementById('resultPanel').prepend(resultButton);
+refreshForm();
+results();
+</script></body></html>
