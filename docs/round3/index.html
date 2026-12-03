@@ -165,7 +165,7 @@ blocks[8].append(leaders);
 const priceNote = document.createElement('p');
 priceNote.id = 'price-note';
 priceNote.textContent = '3번에서 유료 이용을 선택한 분만 답해 주세요.';
-blocks[9].prepend(priceNote);
+blocks[9].querySelector('legend').after(priceNote);
 controls.keep.setAttribute('aria-describedby', priceNote.id);
 
 function setVisible(control, shown) {
